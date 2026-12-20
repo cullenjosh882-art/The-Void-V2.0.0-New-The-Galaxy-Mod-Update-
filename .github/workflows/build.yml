@@ -14,10 +14,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Match mod.json to latest Geode
+        shell: bash
+        run: |
+          TAG=$(curl -s https://api.github.com/repos/geode-sdk/geode/releases/latest | python -c "import sys,json; print(json.load(sys.stdin)['tag_name'])")
+          echo "Latest Geode is $TAG"
+          python -c "import json; d=json.load(open('mod.json')); d['geode']='$TAG'.lstrip('v'); json.dump(d, open('mod.json','w'), indent=2)"
+
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
         with:
-          sdk: latest
           combine: true
 
       - uses: geode-sdk/build-geode-mod/combine@main
