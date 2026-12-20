@@ -17,6 +17,7 @@ jobs:
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
         with:
+          sdk: latest
           combine: true
 
       - uses: geode-sdk/build-geode-mod/combine@main
@@ -26,4 +27,3 @@ jobs:
         with:
           name: Build Output
           path: ${{ steps.combine.outputs.build-output }}
-          
