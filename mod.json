@@ -1,0 +1,51 @@
+{
+  "geode": "5.0.0",
+  "gd": {
+    "win": "2.2081",
+    "android": "2.2081",
+    "mac": "2.2081",
+    "ios": "2.2081"
+  },
+  "id": "katxzuro.the-void",
+  "name": "The Void",
+  "version": "v0.1.0",
+  "developer": "KATXZURO",
+  "description": "A hack menu for Geometry Dash.",
+  "tags": ["utility"],
+  "repository": "https://github.com/cullenjosh882-art/the-void",
+  "settings": {
+    "noclip": {
+      "type": "bool",
+      "name": "Noclip",
+      "description": "Do not die from hazards.",
+      "default": false
+    },
+    "speedhack": {
+      "type": "bool",
+      "name": "Speedhack",
+      "description": "Change the game speed using the Speed setting.",
+      "default": false
+    },
+    "speed": {
+      "type": "float",
+      "name": "Speed",
+      "description": "Speedhack multiplier.",
+      "default": 1.0,
+      "min": 0.1,
+      "max": 5.0,
+      "control": { "slider": true }
+    },
+    "safe-mode": {
+      "type": "bool",
+      "name": "Safe Mode",
+      "description": "Runs completed while cheating are not submitted.",
+      "default": true
+    },
+    "indicator": {
+      "type": "bool",
+      "name": "Show label",
+      "description": "Show a small The Void label in levels.",
+      "default": false
+    }
+  }
+}
